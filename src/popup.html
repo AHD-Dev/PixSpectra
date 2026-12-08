@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixSpectra</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-orb"></div>
+        <span class="logo-title">PixSpectra</span>
+      </div>
+      <span class="studio-badge">STUDIO</span>
+    </header>
+
+    <!-- Master Action Button -->
+    <button id="pick-btn" class="pick-btn" type="button">
+      <svg class="btn-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m2 22 1-1a3 3 0 0 0 0-4.24L15.66 4.1a2.12 2.12 0 0 1 3 3L6.1 19.76a3 3 0 0 0-4.24 0Z"/>
+        <path d="m14 7 3 3"/>
+      </svg>
+      <span>Pick Any Color</span>
+    </button>
+
+    <!-- Active Swatch Card -->
+    <div class="swatch-card">
+      <div id="swatch-preview" class="swatch-box empty"></div>
+      <div class="swatch-details">
+        <div class="swatch-meta">
+          <span id="color-label" class="meta-label">NO COLOR PICKED</span>
+          <span id="contrast-badge" class="contrast-pill hidden">AAA Pass</span>
+        </div>
+        <div id="hex-title" class="hex-display">Click "Pick"</div>
+      </div>
+    </div>
+
+    <!-- Values List -->
+    <div class="format-list">
+      <div class="format-row" data-format="hex" title="Click to copy HEX">
+        <div class="format-pill">HEX</div>
+        <span id="val-hex" class="format-value">—</span>
+        <svg class="copy-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+      </div>
+
+      <div class="format-row" data-format="rgb" title="Click to copy RGB">
+        <div class="format-pill">RGB</div>
+        <span id="val-rgb" class="format-value">—</span>
+        <svg class="copy-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+      </div>
+
+      <div class="format-row" data-format="hsl" title="Click to copy HSL">
+        <div class="format-pill">HSL</div>
+        <span id="val-hsl" class="format-value">—</span>
+        <svg class="copy-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- History Palette -->
+    <div class="history-block">
+      <div class="history-bar">
+        <span class="meta-label">RECENT PALETTE</span>
+        <div class="btn-group">
+          <button id="export-btn" class="glass-pill-btn cyan" type="button" title="Export CSS Variables">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>CSS</span>
+          </button>
+          <button id="clear-btn" class="glass-pill-btn danger" type="button" title="Clear History">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+            <span>Clear</span>
+          </button>
+        </div>
+      </div>
+      <div id="palette-grid" class="palette-grid">
+        <!-- Palette swatches -->
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-pill">Copied to clipboard!</div>
+  </div>
+
+  <!-- ONLY ONE EXTERNAL SCRIPT - ZERO INLINE CODE -->
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

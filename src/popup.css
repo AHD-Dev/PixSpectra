@@ -1,0 +1,401 @@
+:root {
+  /* Exact Logo Palette: Ultraviolet & Cyber Cyan */
+  --neon-cyan: #00d2ff;
+  --neon-violet: #a855f7;
+  --neon-purple-deep: #7c3aed;
+
+  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #00d2ff 100%);
+  --brand-glow: rgba(0, 210, 255, 0.35);
+  --violet-glow: rgba(168, 85, 247, 0.25);
+
+  /* Default Dark Theme: Deep Space Obsidian Surface */
+  --bg-primary: #0b0c14;
+  --bg-card: #121422;
+  --bg-card-hover: #181b2e;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 210, 255, 0.35);
+  --swatch-empty-border: rgba(255, 255, 255, 0.15);
+  --palette-border: rgba(255, 255, 255, 0.12);
+
+  --text-main: #f8fafc;
+  --text-muted: #7e8b9f;
+  --title-start: #ffffff;
+  --code-cyan: #38bdf8;
+  --pill-bg: rgba(255, 255, 255, 0.04);
+  --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --swatch-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Adaptive Light Theme */
+    --bg-primary: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #eef2f9;
+
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --border-glow: rgba(2, 132, 199, 0.45);
+    --swatch-empty-border: rgba(15, 23, 42, 0.2);
+    --palette-border: rgba(15, 23, 42, 0.14);
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --title-start: #0f172a;
+    --code-cyan: #0284c7;
+    --pill-bg: rgba(15, 23, 42, 0.04);
+    --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --swatch-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(15, 23, 42, 0.12);
+  }
+}
+
+/* Bulletproof Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  width: 310px;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  user-select: none;
+  overflow: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-container {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Glowing Logo Orb matching the App Icon */
+.logo-orb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 10px var(--neon-cyan), 0 0 5px var(--neon-violet);
+}
+
+.logo-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  background: linear-gradient(135deg, var(--title-start) 40%, #00d2ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.studio-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--code-cyan);
+  background: rgba(0, 210, 255, 0.12);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Master Pick Button: Dual-Tone Gradient (Violet to Cyan) */
+.pick-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px var(--brand-glow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pick-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 22px rgba(0, 210, 255, 0.45);
+}
+
+.pick-btn:active {
+  transform: translateY(0);
+}
+
+.btn-svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: #ffffff;
+}
+
+/* Active Swatch Card */
+.swatch-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.swatch-card:hover {
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+/* Clean Swatch Box (No inner icons) */
+.swatch-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: var(--swatch-shadow);
+  transition: background-color 0.25s ease;
+}
+
+.swatch-box.empty {
+  background: transparent !important;
+  border: 2px dashed var(--swatch-empty-border) !important;
+  box-shadow: none !important;
+}
+
+.swatch-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 2px;
+}
+
+.swatch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.contrast-pill {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  white-space: nowrap;
+}
+
+.contrast-pill.amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.contrast-pill.fail {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.contrast-pill.hidden {
+  display: none;
+}
+
+.hex-display {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+}
+
+/* Formats List */
+.format-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.format-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.format-row:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  transform: translateX(2px);
+}
+
+.format-pill {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--neon-purple-deep);
+  background: rgba(168, 85, 247, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  min-width: 32px;
+  text-align: center;
+}
+
+.format-value {
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  flex-grow: 1;
+  color: var(--code-cyan);
+  padding-left: 10px;
+}
+
+.copy-svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  opacity: 0.65;
+  transition: all 0.15s ease;
+}
+
+.format-row:hover .copy-svg {
+  opacity: 1;
+  color: var(--code-cyan);
+}
+
+/* History Palette Section */
+.history-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+/* Ultra-Sleek Glass Pill Buttons */
+.glass-pill-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--pill-bg);
+}
+
+.glass-pill-btn.cyan {
+  color: var(--code-cyan);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+}
+
+.glass-pill-btn.cyan:hover {
+  background: rgba(0, 210, 255, 0.15);
+  border-color: var(--code-cyan);
+}
+
+.glass-pill-btn.danger {
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.glass-pill-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  min-height: 26px;
+}
+
+.palette-item {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--palette-border);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.palette-item:hover {
+  transform: scale(1.22);
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Toast Notification */
+.toast-pill {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px var(--brand-glow);
+}
+
+.toast-pill.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
