@@ -61,10 +61,7 @@
    ```bash
    git clone https://github.com/AHD-Dev/PixSpectra.git
    ```
-2. Open your Chromium-based browser:
-   - **Google Chrome:** `chrome://extensions`
-   - **Microsoft Edge:** `edge://extensions`
-   - **Brave Browser:** `brave://extensions`
+2. Open your Chromium-based browser (`chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions`, or `vivaldi://extensions`).
 3. Enable **Developer Mode** (toggle in the top-right corner).
 4. Click **Load unpacked**.
 5. Select the root folder containing `manifest.json`.
