@@ -108,7 +108,7 @@ This project is released as **feature-complete (`v1.0.0`)** under the **Apache L
 
 ## Development Disclosure
 
-built by **Maseer Ahamed (AHD-Dev)** using AI-assisted development workflows.
+Architected and built by **Maseer Ahamed (AHD-Dev)** using AI-assisted development workflows.
 
 ---
 
